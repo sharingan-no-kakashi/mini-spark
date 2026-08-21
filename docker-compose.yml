@@ -1,0 +1,52 @@
+services:
+  coordinator:
+    build: .
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./data:/data
+      - ./config.toml:/app/config.toml:ro
+    environment:
+      - ROLE=coordinator
+    depends_on:
+      - worker1
+      - worker2
+      - worker3
+
+  worker1:
+    build: .
+    ports:
+      - "5001:5000"
+    volumes:
+      - ./data:/data
+      - worker1-data:/tmp/minispark
+    environment:
+      - ROLE=worker
+      - WORKER_ID=worker1
+
+  worker2:
+    build: .
+    ports:
+      - "5002:5000"
+    volumes:
+      - ./data:/data
+      - worker2-data:/tmp/minispark
+    environment:
+      - ROLE=worker
+      - WORKER_ID=worker2
+
+  worker3:
+    build: .
+    ports:
+      - "5003:5000"
+    volumes:
+      - ./data:/data
+      - worker3-data:/tmp/minispark
+    environment:
+      - ROLE=worker
+      - WORKER_ID=worker3
+
+volumes:
+  worker1-data:
+  worker2-data:
+  worker3-data:
